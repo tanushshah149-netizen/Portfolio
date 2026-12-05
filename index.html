@@ -2,1437 +2,789 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tanush Shah — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Bebas+Neue&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<meta name="description" content="Tanush Shah: brand management at ZEE5 Bullet. Brand solutions, campaigns and creator partnerships across 7 languages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0a0a0a;
-    --yellow: #FFE500;
-    --pink: #FF3CAC;
-    --cyan: #00F5FF;
-    --orange: #FF6B2B;
-    --green: #39FF14;
-    --purple: #BF5FFF;
-    --red: #FF4444;
-    --white: #F8F8F8;
-    --gray: #888;
-  }
-
-  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-
-  body {
-    background: var(--bg);
-    font-family: 'Inter', sans-serif;
-    height: 100dvh;
-    width: 100vw;
-    overflow: hidden;
-    user-select: none;
-  }
-
-  body::after {
-    content:'';
-    position:fixed;
-    inset:0;
-    background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(0,0,0,0.05) 3px, rgba(0,0,0,0.05) 4px);
-    pointer-events:none;
-    z-index:9998;
-  }
-
-  #desktop {
-    width:100%;
-    height:100dvh;
-    display:flex;
-    flex-direction:column;
-    background:
-      radial-gradient(ellipse 70% 40% at 90% 5%, rgba(255,60,172,0.1) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 50% at 5% 90%, rgba(0,245,255,0.07) 0%, transparent 60%),
-      radial-gradient(ellipse 40% 40% at 50% 50%, rgba(191,95,255,0.04) 0%, transparent 70%),
-      #0a0a0a;
-    overflow:hidden;
-  }
-
-  /* TOPBAR */
-  #topbar {
-    height:28px;
-    background:rgba(0,0,0,0.9);
-    border-bottom:1px solid #1a1a1a;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 12px;
-    flex-shrink:0;
-  }
-
-  .tb-logo {
-    font-family:'VT323',monospace;
-    font-size:16px;
-    color:var(--yellow);
-    letter-spacing:2px;
-  }
-
-  .tb-right {
-    display:flex;
-    align-items:center;
-    gap:8px;
-  }
-
-  .tb-clock {
-    font-family:'Share Tech Mono',monospace;
-    font-size:10px;
-    color:var(--gray);
-  }
-
-  .tb-dot {
-    width:6px; height:6px;
-    border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 6px var(--green);
-    animation:pulse 2s infinite;
-  }
-
-  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-  /* HERO */
-  #hero {
-    padding:12px 14px 0;
-    flex-shrink:0;
-  }
-
-  .hero-tag {
-    font-family:'Share Tech Mono',monospace;
-    font-size:9px;
-    color:var(--cyan);
-    letter-spacing:3px;
-    margin-bottom:3px;
-  }
-
-  .hero-name {
-    font-family:'Bebas Neue',sans-serif;
-    line-height:0.88;
-    letter-spacing:3px;
-  }
-
-  .hero-name .n1 {
-    font-size:50px;
-    color:var(--white);
-  }
-
-  .hero-name .n2 {
-    font-size:50px;
-    color:transparent;
-    -webkit-text-stroke:2px var(--pink);
-  }
-
-  .hero-role {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    color:var(--gray);
-    margin-top:6px;
-    letter-spacing:1px;
-    line-height:1.5;
-  }
-
-  /* RESUME BUTTON */
-  .resume-btn {
-    display:inline-flex;
-    align-items:center;
-    gap:6px;
-    margin-top:8px;
-    background:var(--yellow);
-    border:none;
-    padding:6px 12px;
-    font-family:'Bebas Neue',sans-serif;
-    font-size:14px;
-    color:#000;
-    letter-spacing:1px;
-    cursor:pointer;
-    text-decoration:none;
-  }
-
-  /* STATS */
-  #stats {
-    display:flex;
-    padding:8px 14px;
-    gap:0;
-    flex-shrink:0;
-  }
-
-  .stat {
-    flex:1;
-    padding:7px 4px;
-    text-align:center;
-    border:1px solid rgba(255,255,255,0.07);
-    background:rgba(255,255,255,0.02);
-    position:relative;
-  }
-
-  .stat:not(:last-child) { border-right:none; }
-
-  .stat::before {
-    content:'';
-    position:absolute;
-    top:0; left:0; right:0;
-    height:2px;
-  }
-
-  .stat:nth-child(1)::before { background:var(--yellow); }
-  .stat:nth-child(2)::before { background:var(--pink); }
-  .stat:nth-child(3)::before { background:var(--cyan); }
-  .stat:nth-child(4)::before { background:var(--orange); }
-
-  .stat .sn {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:24px;
-    line-height:1;
-  }
-
-  .stat:nth-child(1) .sn { color:var(--yellow); }
-  .stat:nth-child(2) .sn { color:var(--pink); }
-  .stat:nth-child(3) .sn { color:var(--cyan); }
-  .stat:nth-child(4) .sn { color:var(--orange); }
-
-  .stat .sl {
-    font-family:'Share Tech Mono',monospace;
-    font-size:7.5px;
-    color:var(--gray);
-    margin-top:1px;
-  }
-
-  /* CONTACT BAR */
-  #contact-bar {
-    display:flex;
-    gap:0;
-    padding:0 14px 6px;
-    flex-shrink:0;
-  }
-
-  .cb-item {
-    flex:1;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:4px;
-    padding:5px 4px;
-    border:1px solid rgba(255,255,255,0.07);
-    text-decoration:none;
-    cursor:pointer;
-    transition:opacity 0.15s;
-  }
-
-  .cb-item:not(:last-child) { border-right:none; }
-  .cb-item:active { opacity:0.6; }
-
-  .cb-icon {
-    font-size:10px;
-  }
-
-  .cb-text {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8px;
-    color:var(--gray);
-    letter-spacing:0.5px;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-
-  /* GRID LABEL */
-  .grid-label {
-    padding:2px 14px 5px;
-    font-family:'Share Tech Mono',monospace;
-    font-size:8px;
-    color:#333;
-    letter-spacing:3px;
-    flex-shrink:0;
-  }
-
-  /* ICON GRID */
-  #icon-grid {
-    flex:1;
-    padding:2px 14px 8px;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:8px;
-    overflow-y:auto;
-    scrollbar-width:none;
-    align-content:start;
-  }
-
-  #icon-grid::-webkit-scrollbar { display:none; }
-
-  .icon-item {
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:5px;
-    cursor:pointer;
-    transition:transform 0.12s;
-  }
-
-  .icon-item:active { transform:scale(0.88); }
-
-  .icon-box {
-    width:56px; height:56px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    border:2px solid transparent;
-    transition:all 0.15s;
-    position:relative;
-  }
-
-  .icon-item:nth-child(1) .icon-box { background:rgba(255,229,0,0.1); border-color:rgba(255,229,0,0.25); }
-  .icon-item:nth-child(2) .icon-box { background:rgba(255,60,172,0.1); border-color:rgba(255,60,172,0.25); }
-  .icon-item:nth-child(3) .icon-box { background:rgba(0,245,255,0.1); border-color:rgba(0,245,255,0.25); }
-  .icon-item:nth-child(4) .icon-box { background:rgba(255,107,43,0.1); border-color:rgba(255,107,43,0.25); }
-  .icon-item:nth-child(5) .icon-box { background:rgba(57,255,20,0.1); border-color:rgba(57,255,20,0.25); }
-  .icon-item:nth-child(6) .icon-box { background:rgba(191,95,255,0.1); border-color:rgba(191,95,255,0.25); }
-  .icon-item:nth-child(7) .icon-box { background:rgba(255,68,68,0.1); border-color:rgba(255,68,68,0.25); }
-  .icon-item:nth-child(8) .icon-box { background:rgba(255,229,0,0.1); border-color:rgba(255,229,0,0.25); }
-
-  .icon-item:active .icon-box { filter:brightness(1.6); }
-
-  .icon-label {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    color:var(--white);
-    text-align:center;
-    letter-spacing:0.5px;
-    text-transform:uppercase;
-    line-height:1.2;
-    opacity:0.8;
-  }
-
-  /* TASKBAR */
-  #taskbar {
-    height:32px;
-    background:rgba(0,0,0,0.95);
-    border-top:1px solid #181818;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    flex-shrink:0;
-  }
-
-  .tb-pill {
-    width:5px; height:5px;
-    border-radius:50%;
-  }
-
-  .tb-msg {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8px;
-    color:#333;
-    letter-spacing:2px;
-    text-transform:uppercase;
-  }
-
-  /* OVERLAY */
-  #overlay {
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.9);
-    z-index:100;
-    display:none;
-    align-items:flex-end;
-    backdrop-filter:blur(6px);
-  }
-
-  #overlay.open { display:flex; }
-
-  /* WINDOW */
-  .window {
-    width:100%;
-    max-height:88dvh;
-    display:none;
-    flex-direction:column;
-    animation:slideUp 0.28s cubic-bezier(0.16,1,0.3,1);
-    overflow:hidden;
-  }
-
-  .window.active { display:flex; }
-
-  @keyframes slideUp {
-    from { transform:translateY(100%); opacity:0; }
-    to { transform:translateY(0); opacity:1; }
-  }
-
-  .win-bar {
-    height:40px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 14px;
-    flex-shrink:0;
-    border-top:3px solid currentColor;
-  }
-
-  .win-title {
-    font-family:'VT323',monospace;
-    font-size:20px;
-    letter-spacing:2px;
-  }
-
-  .win-x {
-    width:28px; height:28px;
-    display:flex; align-items:center; justify-content:center;
-    font-family:'VT323',monospace;
-    font-size:20px;
-    border:none;
-    cursor:pointer;
-    flex-shrink:0;
-  }
-
-  .win-body {
-    overflow-y:auto;
-    flex:1;
-    scrollbar-width:none;
-    padding:16px 14px 28px;
-  }
-
-  .win-body::-webkit-scrollbar { display:none; }
-
-  /* THEMES */
-  .t-yellow { background:#0f0f00; }
-  .t-yellow .win-bar { background:#141400; color:var(--yellow); border-color:var(--yellow); }
-  .t-yellow .win-x { background:var(--yellow); color:#000; }
-
-  .t-pink { background:#0f0008; }
-  .t-pink .win-bar { background:#150010; color:var(--pink); border-color:var(--pink); }
-  .t-pink .win-x { background:var(--pink); color:#fff; }
-
-  .t-cyan { background:#001012; }
-  .t-cyan .win-bar { background:#001518; color:var(--cyan); border-color:var(--cyan); }
-  .t-cyan .win-x { background:var(--cyan); color:#000; }
-
-  .t-orange { background:#100600; }
-  .t-orange .win-bar { background:#160900; color:var(--orange); border-color:var(--orange); }
-  .t-orange .win-x { background:var(--orange); color:#fff; }
-
-  .t-green { background:#001200; }
-  .t-green .win-bar { background:#001800; color:var(--green); border-color:var(--green); }
-  .t-green .win-x { background:var(--green); color:#000; }
-
-  .t-purple { background:#0b0015; }
-  .t-purple .win-bar { background:#10001e; color:var(--purple); border-color:var(--purple); }
-  .t-purple .win-x { background:var(--purple); color:#fff; }
-
-  .t-red { background:#100000; }
-  .t-red .win-bar { background:#160000; color:var(--red); border-color:var(--red); }
-  .t-red .win-x { background:var(--red); color:#fff; }
-
-  /* CONTENT */
-  .eyebrow {
-    font-family:'Share Tech Mono',monospace;
-    font-size:9px;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    opacity:0.5;
-    margin-bottom:4px;
-  }
-
-  .big-title {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:44px;
-    line-height:0.88;
-    letter-spacing:2px;
-    margin-bottom:12px;
-  }
-
-  .body-text {
-    font-size:13px;
-    line-height:1.7;
-    color:rgba(248,248,248,0.9);
-    margin-bottom:12px;
-  }
-
-  .band {
-    padding:11px 13px;
-    margin-bottom:12px;
-  }
-
-  .band .bt {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:17px;
-    line-height:1.2;
-    letter-spacing:1px;
-  }
-
-  /* STAT CARDS */
-  .sc-row {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    margin-bottom:14px;
-  }
-
-  .sc {
-    padding:12px;
-    border:1px solid rgba(255,255,255,0.07);
-  }
-
-  .sc .scn {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:40px;
-    line-height:1;
-  }
-
-  .sc .scl {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    opacity:0.45;
-    margin-top:2px;
-    letter-spacing:0.5px;
-  }
-
-  /* PROJECT CARD */
-  .pcard {
-    border:1px solid rgba(255,255,255,0.07);
-    padding:13px;
-    margin-bottom:10px;
-  }
-
-  .pcard .pc-type {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    opacity:0.45;
-    letter-spacing:1px;
-    margin-bottom:4px;
-  }
-
-  .pcard .pc-name {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:26px;
-    color:var(--white);
-    line-height:1;
-    margin-bottom:6px;
-  }
-
-  .pcard .pc-text {
-    font-size:12px;
-    line-height:1.6;
-    color:rgba(248,248,248,0.85);
-  }
-
-  .pcard .pc-tags {
-    display:flex;
-    flex-wrap:wrap;
-    gap:5px;
-    margin-top:9px;
-  }
-
-  .ptag {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    padding:3px 7px;
-    border:1px solid rgba(255,255,255,0.15);
-    color:rgba(255,255,255,0.5);
-  }
-
-  /* CASE STUDY CARD */
-  .cs-card {
-    border:1px solid rgba(255,255,255,0.07);
-    margin-bottom:14px;
-    overflow:hidden;
-  }
-
-  .cs-header {
-    padding:12px 13px 8px;
-  }
-
-  .cs-type {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    opacity:0.4;
-    letter-spacing:1px;
-    margin-bottom:3px;
-  }
-
-  .cs-name {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:28px;
-    color:var(--white);
-    line-height:1;
-    margin-bottom:6px;
-  }
-
-  .cs-img {
-    width:100%;
-    height:160px;
-    object-fit:cover;
-    display:block;
-    background:rgba(255,255,255,0.05);
-  }
-
-  .cs-body {
-    padding:10px 13px 13px;
-  }
-
-  .cs-row {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:8px;
-    margin-bottom:10px;
-  }
-
-  .cs-fact {
-    background:rgba(255,255,255,0.04);
-    padding:8px 10px;
-  }
-
-  .cs-fact .cfl {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8px;
-    opacity:0.4;
-    letter-spacing:1px;
-    margin-bottom:3px;
-  }
-
-  .cs-fact .cfv {
-    font-family:'Inter',sans-serif;
-    font-size:11.5px;
-    color:var(--white);
-    opacity:1;
-    line-height:1.4;
-  }
-
-  /* SKILLS */
-  .skill-group {
-    margin-bottom:14px;
-  }
-
-  .sg-label {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    opacity:0.4;
-    letter-spacing:2px;
-    text-transform:uppercase;
-    margin-bottom:7px;
-    padding-bottom:5px;
-    border-bottom:1px solid rgba(255,255,255,0.06);
-  }
-
-  .chips {
-    display:flex;
-    flex-wrap:wrap;
-    gap:6px;
-  }
-
-  .chip {
-    font-family:'Share Tech Mono',monospace;
-    font-size:9.5px;
-    padding:5px 9px;
-    border:1px solid rgba(255,255,255,0.12);
-    color:rgba(255,255,255,0.7);
-    letter-spacing:0.3px;
-  }
-
-  .chip.fill {
-    border:none;
-    color:#000;
-    font-weight:700;
-  }
-
-  /* RESUME LINES */
-  .rline {
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-    padding:11px 0;
-    border-bottom:1px solid rgba(255,255,255,0.05);
-    gap:8px;
-  }
-
-  .rl-title {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:20px;
-    color:var(--white);
-    line-height:1.1;
-  }
-
-  .rl-co {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    opacity:0.4;
-    letter-spacing:0.5px;
-    margin-top:2px;
-  }
-
-  .rl-date {
-    font-family:'Share Tech Mono',monospace;
-    font-size:8.5px;
-    opacity:0.35;
-    text-align:right;
-    flex-shrink:0;
-    line-height:1.6;
-  }
-
-  /* CONTACT LINKS */
-  .clink {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:14px 13px;
-    margin-bottom:8px;
-    border:1px solid rgba(255,255,255,0.07);
-    text-decoration:none;
-    cursor:pointer;
-    transition:opacity 0.15s;
-  }
-
-  .clink:active { opacity:0.6; }
-
-  .cl-name {
-    font-family:'Bebas Neue',sans-serif;
-    font-size:22px;
-    line-height:1;
-  }
-
-  .cl-sub {
-    font-family:'Share Tech Mono',monospace;
-    font-size:9px;
-    opacity:0.4;
-    margin-top:2px;
-  }
-
-  .cl-arr {
-    font-family:'VT323',monospace;
-    font-size:24px;
-    color:rgba(255,255,255,0.3);
-  }
-
-  .resume-link {
-    font-family:'Share Tech Mono',monospace;
-    font-size:11px;
-    color:var(--yellow);
-    text-decoration:none;
-    letter-spacing:2px;
-    border-bottom:1px solid rgba(255,229,0,0.4);
-    padding-bottom:2px;
-    margin-top:6px;
-    display:inline-block;
-  }
-
-  /* IMAGE GRID */
-  .img-grid {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:6px;
-    margin-bottom:12px;
-  }
-
-  .img-grid img {
-    width:100%;
-    height:100px;
-    object-fit:cover;
-    display:block;
-    background:rgba(255,255,255,0.04);
-  }
-
-  .img-grid img.wide {
-    grid-column:1/-1;
-    height:130px;
-  }
+:root{
+  --ink:#f5f3ef; --muted:rgba(245,243,239,.62); --line:rgba(255,255,255,.1);
+  --sheet:#0f0f12; --card:#1a1a1f; --card2:#222229; --accent:#ff4d3d; --accent2:#ffb03a;
+  --sa-t:env(safe-area-inset-top,0px); --sa-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:#08080a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* desktop: framed phone; mobile: full screen */
+.stage{position:relative;display:flex;align-items:center;gap:56px}
+.side{max-width:300px}
+.side h1{font-size:44px;line-height:1;font-weight:800;letter-spacing:-.03em}
+.side p{color:var(--muted);margin-top:14px;line-height:1.5;font-size:15px}
+.side .hint{margin-top:22px;font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center}
+.side .dot{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+.phone{position:relative;width:390px;height:844px;border-radius:56px;padding:12px;background:#1b1b1f;
+  box-shadow:0 0 0 2px #2c2c32,0 40px 120px rgba(255,77,61,.18),0 30px 80px rgba(0,0,0,.6)}
+.screen{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#111}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000;z-index:60}
+@media (max-width:560px){
+  body{display:block;background:#111}
+  .stage{display:block;height:100%}
+  .side{display:none}
+  .phone{width:100%;height:100dvh;border-radius:0;padding:0;box-shadow:none;background:none}
+  .screen{border-radius:0}
+  .island{display:none}
+}
+@media (min-width:561px) and (max-height:900px){ .phone{transform:scale(calc((100vh - 40px)/844));transform-origin:center} }
+@media (max-width:900px) and (min-width:561px){ .side{display:none} }
+
+/* wallpaper */
+.wall{position:absolute;inset:0;background:
+  radial-gradient(120% 70% at 85% 0%,#ff4d3d 0%,rgba(255,77,61,0) 55%),
+  radial-gradient(90% 60% at 0% 40%,#7a2cff 0%,rgba(122,44,255,0) 60%),
+  radial-gradient(100% 70% at 60% 110%,#ffb03a 0%,rgba(255,176,58,0) 55%),
+  linear-gradient(160deg,#1a0f2e,#0d0b14 60%,#1a0d0a)}
+.wall::after{content:"";position:absolute;inset:0;background:
+  repeating-radial-gradient(circle at 30% 20%,rgba(255,255,255,.025) 0 2px,transparent 2px 6px);mix-blend-mode:overlay}
+
+/* status bar */
+.status{position:absolute;top:0;left:0;right:0;height:calc(50px + var(--sa-t));padding:calc(16px + var(--sa-t)) 30px 0;display:flex;justify-content:space-between;font-weight:700;font-size:15px;z-index:55;pointer-events:none;transition:color .3s}
+.status .r{display:flex;gap:6px;align-items:center}
+.bars{display:flex;gap:2px;align-items:flex-end;height:11px}.bars i{width:3px;background:currentColor;border-radius:1px}
+.batt{width:24px;height:12px;border:1.5px solid currentColor;border-radius:4px;padding:1.5px;opacity:.9}.batt i{display:block;height:100%;width:80%;background:currentColor;border-radius:1.5px}
+
+/* home */
+.home{position:absolute;inset:0;padding:calc(64px + var(--sa-t)) 22px calc(20px + var(--sa-b));display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s,opacity .45s}
+.home.away{transform:scale(.9);filter:blur(6px);opacity:.4}
+.widgets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.w{border-radius:24px;padding:14px;background:rgba(20,16,26,.45);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.12);min-height:150px;display:flex;flex-direction:column}
+.w.wide{grid-column:span 2;min-height:auto;flex-direction:row;align-items:center;gap:14px;cursor:pointer}
+.w .lbl{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.w .big{font-size:40px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-top:auto}
+.w .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.now{background:linear-gradient(150deg,rgba(255,77,61,.55),rgba(255,176,58,.35));}
+.now .role{font-size:19px;font-weight:800;line-height:1.15;margin-top:auto}
+.now .co{font-size:12px;margin-top:6px;opacity:.85}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;padding:4px 9px;border-radius:99px;background:rgba(0,0,0,.3);align-self:flex-start}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:#3ddc84}
+.avatar{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;font-size:19px;background:conic-gradient(from 200deg,#ff4d3d,#ffb03a,#7a2cff,#ff4d3d);padding:2.5px}
+.avatar span{width:100%;height:100%;border-radius:50%;background:#15121b;display:grid;place-items:center}
+.w.wide h2{font-size:18px;font-weight:800}
+.w.wide p{font-size:12.5px;color:var(--muted);margin-top:2px}
+
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px 10px}
+.app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:11.5px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.ic{width:62px;height:62px;border-radius:17px;display:grid;place-items:center;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .15s}
+.app:active .ic{transform:scale(.88)}
+.ic svg{width:32px;height:32px}
+.badge{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 6px;border-radius:11px;background:#ff3b30;font-size:12px;font-weight:700;display:grid;place-items:center;border:2px solid transparent}
+.dock{margin-top:auto;padding:14px 16px;border-radius:32px;background:rgba(255,255,255,.14);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:grid;grid-template-columns:repeat(4,1fr);gap:10px;border:1px solid rgba(255,255,255,.1)}
+.dock .app span{display:none}
+.dots{display:flex;gap:7px;justify-content:center;margin:auto 0 14px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.35)}.dots i:first-child{background:#fff}
+
+/* icon colors */
+.i-insta{background:linear-gradient(45deg,#ffb03a,#ff4d3d 45%,#c13584 75%,#7a2cff)}
+.i-files{background:linear-gradient(180deg,#3ea6ff,#1a6fe0)}
+.i-case{background:linear-gradient(180deg,#2a2a31,#121216)}
+.i-li{background:linear-gradient(180deg,#1f8ce6,#0a5fb4)}
+.i-inf{background:linear-gradient(180deg,#3ddc84,#12a35a)}
+.i-photo{background:#fff}
+.i-about{background:linear-gradient(180deg,#ff8a3d,#ff4d3d)}
+.i-res{background:linear-gradient(180deg,#f2f2f2,#cfcfd4)}
+.i-mail{background:linear-gradient(180deg,#4fc3ff,#1a7cff)}
+.i-call{background:linear-gradient(180deg,#5cf07f,#21c048)}
+.i-msg{background:linear-gradient(180deg,#ffd23a,#ffaa00)}
+.i-fit{background:linear-gradient(180deg,#1c1f24,#000)}
+.i-bullet{background:linear-gradient(180deg,#ff4d3d,#b3170b)}
+
+/* app sheets */
+.sheet{position:absolute;inset:0;background:var(--sheet);z-index:50;transform:translateY(102%);transition:transform .45s cubic-bezier(.2,.85,.2,1);display:flex;flex-direction:column;border-radius:0}
+.sheet.open{transform:none}
+.bar{padding:calc(54px + var(--sa-t)) 18px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);background:rgba(15,15,18,.9);backdrop-filter:blur(20px);position:sticky;top:0;z-index:2}
+.bar h3{font-size:17px;font-weight:800;flex:1;text-align:center;margin-right:52px}
+.back{display:flex;align-items:center;gap:2px;color:var(--accent);font-weight:700;font-size:15px;min-width:62px}
+.body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 18px calc(40px + var(--sa-b))}
+.body::-webkit-scrollbar{display:none}
+.homebar{position:absolute;bottom:calc(8px + var(--sa-b));left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.75);z-index:70;cursor:pointer}
+
+h4{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+h4:first-child{margin-top:0}
+.card{background:var(--card);border-radius:20px;padding:16px;border:1px solid var(--line);margin-bottom:12px}
+.card .k{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--accent2)}
+.card h5{font-size:18px;font-weight:800;margin-top:6px;line-height:1.2}
+.card p{font-size:14px;color:var(--muted);line-height:1.55;margin-top:8px}
+.card ul{list-style:none;margin-top:10px}
+.card li{font-size:14px;color:var(--muted);line-height:1.5;padding-left:16px;position:relative;margin-top:6px}
+.card li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{font-size:11.5px;font-weight:600;padding:5px 10px;border-radius:99px;background:var(--card2);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.stat{background:var(--card2);border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em}
+.stat small{font-size:11px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13.5px}
+.row:first-of-type{border-top:0}
+.row span:first-child{color:var(--muted);flex:none;width:110px}
+.row span:last-child{text-align:right}
+
+/* instagram */
+.ig-head{display:flex;color:inherit;gap:16px;align-items:center}
+.ig-av{width:84px;height:84px;border-radius:50%;padding:3px;background:linear-gradient(45deg,#ffb03a,#ff4d3d,#c13584,#7a2cff);flex:none}
+.ig-av div{width:100%;height:100%;border-radius:50%;background:#b3170b;border:3px solid var(--sheet);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.02em}
+.ig-nums{display:flex;flex:1;justify-content:space-around;text-align:center}
+.ig-nums b{display:block;font-size:18px;font-weight:800}
+.ig-nums small{font-size:12px;color:var(--muted)}
+.ig-name{margin-top:12px;font-weight:800;font-size:14px}
+.ig-bio{font-size:13.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:16px 0 6px;margin:0 -18px;padding-left:18px;padding-right:18px}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:none;text-align:center;font-size:11.5px;width:66px;cursor:pointer}
+.story .ring{width:66px;height:66px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#ffb03a,#ff4d3d,#c13584)}
+.story .ring.off{background:#3a3a42}
+.story .ring div{width:100%;height:100%;border-radius:50%;background:var(--card2);border:3px solid var(--sheet);display:grid;place-items:center;font-weight:800;font-size:13px}
+.story p{margin-top:6px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin:14px -18px 14px;}
+.tabs button{flex:1;padding:12px 0;font-size:13px;font-weight:700;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--ink)}
+.acct{display:flex;align-items:center;gap:12px;padding:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;cursor:pointer}
+.acct .ring{width:48px;height:48px;border-radius:50%;padding:2px;background:linear-gradient(45deg,#ffb03a,#ff4d3d,#c13584);flex:none}
+.acct .ring div{width:100%;height:100%;border-radius:50%;border:2px solid var(--card);display:grid;place-items:center;font-weight:800;font-size:12px}
+.acct h6{font-size:15px;font-weight:800}
+.acct p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.acct .chev{margin-left:auto;color:var(--muted)}
+
+/* files */
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:12px;padding:10px 12px;color:var(--muted);font-size:14px;margin-bottom:16px}
+.search input{background:none;border:0;outline:0;color:var(--ink);font:inherit;flex:1}
+.folders{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 10px}
+.folder{text-align:center;cursor:pointer}
+.folder .f{height:72px;position:relative;margin:0 6px}
+.folder .f::before{content:"";position:absolute;left:0;top:0;width:44%;height:16px;border-radius:7px 7px 0 0;background:var(--fc,#3ea6ff);filter:brightness(.8)}
+.folder .f::after{content:attr(data-i);position:absolute;left:0;right:0;top:9px;bottom:0;border-radius:4px 10px 10px 10px;background:var(--fc,#3ea6ff);display:grid;place-items:center;font-weight:800;font-size:18px;color:rgba(0,0,0,.55)}
+.folder p{font-size:12.5px;font-weight:700;margin-top:8px;line-height:1.2}
+.folder small{font-size:11px;color:var(--muted)}
+.folder.hide{display:none}
+
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}
+.logo{text-align:center;cursor:pointer}
+.logo .t{aspect-ratio:1;border-radius:22px;background:#fff;display:grid;place-items:center;padding:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.logo .t img{max-width:100%;max-height:100%;object-fit:contain}
+.logo .t.fill{padding:0;overflow:hidden}.logo .t.fill img{width:100%;height:100%;object-fit:cover;max-width:none;max-height:none}
+.logo .t b{color:#111;font-size:14px;font-weight:800;line-height:1.15}
+.logo p{font-size:12px;font-weight:700;margin-top:8px;line-height:1.2}
+.logo small{font-size:10.5px;color:var(--muted)}
+.logo.hide{display:none}
+.rings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.ringw{position:relative;width:88px;height:88px;margin:0 auto}
+.ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringw b{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800}
+.rings p{font-size:12.5px;font-weight:700;margin-top:8px}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.badges b{display:block;font-size:26px;font-weight:800}
+.badges p{font-size:12.5px;font-weight:700;margin-top:2px}
+.badges small{font-size:11.5px;color:var(--accent2)}
+.bar2{height:8px;border-radius:4px;background:var(--card2);margin-top:8px;overflow:hidden}
+.bar2 i{display:block;height:100%;background:#3ea6ff;border-radius:4px}
+.act{padding:10px 0;border-top:1px solid var(--line)}
+.act:first-of-type{border-top:0}
+.act div{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}
+.act span{color:#3ea6ff}
+.gap{display:inline-block;border:1.5px dashed var(--accent2);color:var(--accent2);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700}
+.case-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.case-h .lg{width:56px;height:56px;border-radius:14px;background:#fff;display:grid;place-items:center;padding:6px;flex:none}
+.case-h .lg img{max-width:100%;max-height:100%}
+.case-h h5{font-size:19px;font-weight:800}
+.case-h p{font-size:12.5px;color:var(--muted)}
+.step{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.step:first-of-type{border-top:0}
+.step i{font-style:normal;flex:none;width:26px;height:26px;border-radius:50%;background:var(--card2);display:grid;place-items:center;font-size:12px;font-weight:800;color:var(--accent2)}
+.step b{display:block;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.step div div{font-size:14px;line-height:1.5;margin-top:3px}
+.legend{font-size:12px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.kpi small{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.kpi b{display:block;font-size:28px;font-weight:800;letter-spacing:-.03em;margin-top:6px}
+.kpi span{font-size:12px;color:var(--muted)}
+.dec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.dec .r{display:grid;grid-template-columns:72px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.dec .r:first-of-type{border-top:0}
+.dec .r > span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.strip{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:0 16px}
+.strip::-webkit-scrollbar{display:none}
+.strip img{height:120px;border-radius:10px;flex:none;cursor:zoom-in}
+.i-camp{background:linear-gradient(180deg,#ff6a3d,#d9361f)}
+.i-bs{background:linear-gradient(180deg,#7b3fe4,#4b1fb0)}
+.i-ins{background:linear-gradient(180deg,#1fcfa6,#0b8f73)}
+/* photos */
+.albums{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.album{cursor:pointer}
+.album .cv{aspect-ratio:1;border-radius:14px;overflow:hidden;background:var(--card2);display:grid;place-items:center;position:relative}
+.album .cv img{width:100%;height:100%;object-fit:cover}
+.album .cv .ph{font-size:12px;color:var(--muted);text-align:center;padding:10px;font-weight:700}
+.album p{font-size:13.5px;font-weight:700;margin-top:7px}
+.album small{font-size:12px;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin:0 -18px}
+.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:zoom-in;display:block}
+.empty{padding:50px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+
+/* lightbox */
+.lb{position:absolute;inset:0;background:rgba(0,0,0,.94);z-index:80;display:none;align-items:center;justify-content:center;padding:20px}
+.lb.open{display:flex}
+.lb img{max-width:100%;max-height:85%;border-radius:10px}
+.lb button{position:absolute;top:calc(54px + var(--sa-t));right:18px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);font-size:18px}
+
+/* contact */
+.cbtn{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.cbtn .ic{width:44px;height:44px;border-radius:12px;box-shadow:none}
+.cbtn .ic svg{width:22px;height:22px}
+.cbtn small{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.cbtn b{font-size:14.5px;font-weight:700;word-break:break-all}
+.hero{font-size:34px;font-weight:800;line-height:1.02;letter-spacing:-.03em}
+.hero em{font-style:normal;background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:15px;color:var(--muted);line-height:1.55;margin-top:12px}
+.tl{position:relative;padding-left:18px;border-left:2px solid var(--line);margin-left:4px}
+.tl .t{position:relative;padding-bottom:18px}
+.tl .t::before{content:"";position:absolute;left:-25px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--sheet);border:2px solid var(--accent)}
+.tl .t.now::before{background:var(--accent)}
+.tl b{font-size:15px;font-weight:800}
+.tl p{font-size:13px;color:var(--muted);margin-top:2px}
+.tl small{font-size:12px;color:var(--accent2);font-weight:700}
+.cta{display:block;text-align:center;padding:15px;border-radius:16px;background:linear-gradient(90deg,var(--accent),#ff7a3d);font-weight:800;margin-top:16px}
 </style>
 </head>
 <body>
-<div id="desktop">
-
-  <!-- TOPBAR -->
-  <div id="topbar">
-    <div class="tb-logo">TS_OS · 2025</div>
-    <div class="tb-right">
-      <div class="tb-dot"></div>
-      <div class="tb-clock" id="clock">--:--</div>
-    </div>
+<div class="stage">
+  <div class="side">
+    <h1>Tanush<br>Shah</h1>
+    <p>Brand management at ZEE5 Bullet. I run a 7-language brand network doing 40M+ views every two weeks, a ₹50L monthly creator budget, and integrations for Cadbury and JK Cement.</p>
+    <p>Tap an app to open it.</p>
+    <div class="hint"><span class="dot"></span>Open for opportunities</div>
   </div>
 
-  <!-- HERO -->
-  <div id="hero">
-    <div class="hero-tag">&gt; PORTFOLIO LOADED_</div>
-    <div class="hero-name">
-      <div class="n1">TANUSH</div>
-      <div class="n2">SHAH</div>
-    </div>
-    <div class="hero-role">CAMPAIGN MANAGEMENT · BRAND SOLUTIONS · DIGITAL & INFLUENCER MARKETING · SOCIAL MEDIA</div>
-    <a class="resume-link" href="https://drive.google.com/file/d/1GnjY0P6DyIdc_02MY-7m8YFgsX4yBjti/view?usp=sharing" target="_blank">Resume ↗</a>
-  </div>
+  <div class="phone"><div class="screen" id="screen">
+    <div class="island"></div>
+    <div class="wall"></div>
+    <div class="status" id="status"><span id="clock">9:41</span><span class="r"><span class="bars"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:11px"></i></span><span style="font-size:13px">5G</span><span class="batt"><i></i></span></span></div>
 
-  <!-- STATS -->
-  <div id="stats">
-    <div class="stat">
-      <div class="sn">2K+</div>
-      <div class="sl">LinkedIn</div>
-    </div>
-    <div class="stat">
-      <div class="sn">500+</div>
-      <div class="sl">Impressions</div>
-    </div>
-    <div class="stat">
-      <div class="sn">5+</div>
-      <div class="sl">Case Studies</div>
-    </div>
-    <div class="stat">
-      <div class="sn">3</div>
-      <div class="sl">Brands</div>
-    </div>
-  </div>
-
-  <!-- CONTACT BAR -->
-  <div id="contact-bar">
-    <a class="cb-item" href="mailto:tanushshah1404@gmail.com">
-      <span class="cb-icon">✉</span>
-      <span class="cb-text">tanushshah1404@gmail.com</span>
-    </a>
-    <a class="cb-item" href="tel:8652223193">
-      <span class="cb-icon">📞</span>
-      <span class="cb-text">8652223193</span>
-    </a>
-  </div>
-
-  <div class="grid-label">— SELECT A FILE —</div>
-
-  <!-- ICON GRID -->
-  <div id="icon-grid">
-    <div class="icon-item" onclick="openWindow('about')">
-      <div class="icon-box">👾</div>
-      <div class="icon-label">About</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('casestudies')">
-      <div class="icon-box">📂</div>
-      <div class="icon-label">Case Studies</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('campaigns')">
-      <div class="icon-box">📊</div>
-      <div class="icon-label">Campaigns</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('digital')">
-      <div class="icon-box">💻</div>
-      <div class="icon-label">Digital &<br>Content</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('influencer')">
-      <div class="icon-box">🎯</div>
-      <div class="icon-label">Influencer</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('creative')">
-      <div class="icon-box">🎨</div>
-      <div class="icon-label">Creative<br>Work</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('resume')">
-      <div class="icon-box">📁</div>
-      <div class="icon-label">Resume &<br>Skills</div>
-    </div>
-    <div class="icon-item" onclick="openWindow('contact')">
-      <div class="icon-box">📡</div>
-      <div class="icon-label">Contact</div>
-    </div>
-  </div>
-
-  <!-- TASKBAR -->
-  <div id="taskbar">
-    <div class="tb-pill" style="background:var(--yellow);box-shadow:0 0 5px var(--yellow)"></div>
-    <div class="tb-msg">Open for opportunities</div>
-    <div class="tb-pill" style="background:var(--pink);box-shadow:0 0 5px var(--pink)"></div>
-  </div>
-</div>
-
-<!-- OVERLAY -->
-<div id="overlay" onclick="handleOverlayClick(event)">
-
-  <!-- ABOUT -->
-  <div class="window t-yellow" id="win-about">
-    <div class="win-bar">
-      <span class="win-title">ABOUT.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--yellow)">Who I Am</div>
-      <div class="big-title" style="color:var(--yellow)">TANUSH<br>SHAH</div>
-      <div class="body-text">BMS Marketing graduate from Thakur College, Mumbai. Built real campaigns for real brands — Zepto and Glenmark — at a Mumbai digital agency. Currently driving digital growth and brand presence at Troy Groups as a Marketing Executive.</div>
-      <div class="body-text">I move fast, take ownership, and I've done this across agency, brand, and media environments. Not just theory — actual execution with actual results.</div>
-      <div class="band" style="background:var(--yellow)">
-        <div class="bt" style="color:#000">Campaign Management · Brand Solutions · Digital Marketing · Influencer Marketing · Social Media Strategy</div>
-      </div>
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--yellow)">Currently open for</div>
-        <div class="chips">
-          <div class="chip fill" style="background:var(--yellow)">Campaign Management</div>
-          <div class="chip fill" style="background:var(--yellow)">Brand Solutions</div>
-          <div class="chip fill" style="background:var(--yellow)">Digital Marketing</div>
-          <div class="chip fill" style="background:var(--yellow)">Influencer Marketing</div>
-          <div class="chip fill" style="background:var(--yellow)">Social Media</div>
+    <!-- HOME -->
+    <div class="home" id="home">
+      <div class="widgets">
+        <div class="w now">
+          <span class="pill"><span class="dot"></span>Now</span>
+          <div class="role">Brand Management</div>
+          <div class="co">ZEE5 · Bullet</div>
+        </div>
+        <div class="w" style="cursor:pointer" data-open="insta">
+          <span class="lbl">Bullet · Instagram</span>
+          <div class="big">1.3M</div>
+          <div class="sub">followers · main page</div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- CASE STUDIES -->
-  <div class="window t-pink" id="win-casestudies">
-    <div class="win-bar">
-      <span class="win-title">CASE_STUDIES.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--pink)">Proof of Work</div>
-      <div class="big-title" style="color:var(--pink)">REAL<br>RESULTS</div>
+      <div class="grid">
+        <button class="app" data-open="bullet"><div class="ic i-bullet" style="background:#000 url(logos/bullet.jpg) center/cover"></div><span>Bullet · ZEE5</span></button>
+        <button class="app" data-open="campaigns"><div class="ic i-camp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M6 13v6h4l9 5V8l-9 5z"/><path d="M22 12a5 5 0 0 1 0 8" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><span>Campaigns</span></button>
+        <button class="app" data-open="brandsol"><div class="ic i-bs"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M5 16l5-5 6 4 6-4 5 5-11 9z"/></svg></div><span>Brand Solutions</span></button>
+        <button class="app" data-open="insights"><div class="ic i-ins"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M6 25h20"/><path d="M9 21v-5M15 21V9M21 21v-8"/></svg></div><span>Insights</span></button>
+        <button class="app" data-open="cases"><div class="ic i-case"><svg viewBox="0 0 32 32" fill="none" stroke="#ffb03a" stroke-width="2.4" stroke-linecap="round"><path d="M6 25V15M13 25V9M20 25v-7M27 25V6"/></svg></div><span>Case Studies</span></button>
+        <button class="app" data-open="brands"><div class="ic i-files"><svg viewBox="0 0 32 32" fill="#fff"><path d="M4 9a3 3 0 0 1 3-3h6l3 3h9a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg></div><span>Brands</span></button>
+        <button class="app" data-open="influencer"><div class="ic i-inf"><svg viewBox="0 0 32 32" fill="#fff"><circle cx="12" cy="11" r="5"/><circle cx="23" cy="13" r="3.5" opacity=".75"/><path d="M3 26c0-5 4-8 9-8s9 3 9 8z"/><path d="M20 26c0-3-1-5-2.5-6.3 4.3-.7 8.5 1.5 8.5 6.3z" opacity=".75"/></svg></div><span>Influencer</span></button>
+        <button class="app" data-open="resume"><div class="ic i-res"><svg viewBox="0 0 32 32" fill="none" stroke="#333" stroke-width="2.2" stroke-linecap="round"><rect x="8" y="5" width="16" height="22" rx="2.5"/><path d="M12 11h8M12 15h8M12 19h5"/></svg></div><span>Resume</span></button>
+        <button class="app" data-open="insta"><div class="ic" style="background:url(logos/app-instagram.png) center/cover"></div><span>Instagram</span></button>
+        <button class="app" data-open="photos"><div class="ic i-photo"><svg viewBox="0 0 32 32"><g transform="translate(16 16)"><ellipse rx="4" ry="9" cy="-6" fill="#ffb03a"/><ellipse rx="4" ry="9" cy="-6" fill="#ff4d3d" transform="rotate(60)"/><ellipse rx="4" ry="9" cy="-6" fill="#c13584" transform="rotate(120)"/><ellipse rx="4" ry="9" cy="-6" fill="#7a2cff" transform="rotate(180)"/><ellipse rx="4" ry="9" cy="-6" fill="#1a7cff" transform="rotate(240)"/><ellipse rx="4" ry="9" cy="-6" fill="#3ddc84" transform="rotate(300)"/></g></svg></div><span>Photos</span></button>
+        <button class="app" data-open="fitness"><div class="ic" style="background:url(logos/app-whoop.png) center/cover"></div><span>WHOOP</span></button>
+      </div>
 
-      <!-- Case Study 1: Troy LinkedIn -->
-      <div class="cs-card" style="border-color:rgba(255,229,0,0.2)">
-        <div class="cs-header">
-          <div class="cs-type">GROWTH CASE STUDY · TROY GROUPS</div>
-          <div class="cs-name" style="color:var(--yellow)">LinkedIn Growth:<br>0 → 2,000+ Followers</div>
+      <div style="margin-top:auto"></div>
+      <div class="dock">
+        <a class="app" href="tel:+918652223193"><div class="ic i-call"><svg viewBox="0 0 32 32" fill="#fff"><path d="M11 5l3 6-2.5 2.5a15 15 0 0 0 7 7L21 18l6 3-1 4.5c-.3 1-1.2 1.5-2.2 1.5C13.5 26.5 5.5 18.5 5 8.2 5 7.2 5.5 6.3 6.5 6z"/></svg></div><span>Phone</span></a>
+        <a class="app" href="mailto:tanushshah1404@gmail.com"><div class="ic i-mail"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="5" y="8" width="22" height="16" rx="3"/><path d="M6 10l10 7 10-7"/></svg></div><span>Mail</span></a>
+        <button class="app" data-open="contact"><div class="ic i-msg"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 6c6.6 0 12 4.3 12 9.6s-5.4 9.6-12 9.6c-1.4 0-2.7-.2-4-.6L6 26.5l1.7-4.6C5.400 20.200 4 18 4 15.600 4 10.300 9.400 6 16 6z"/></svg></div><span>Contact</span></button>
+        
+        <a class="app" href="https://www.linkedin.com/in/tanush-shah-33b81a196/" target="_blank" rel="noopener"><div class="ic" style="background:url(logos/app-linkedin.png) center/cover"></div><span>LinkedIn</span></a>
+      </div>
+    </div>
+
+    <!-- SHEETS -->
+    <section class="sheet" id="insta">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>bulletmicrodrama</h3></div>
+      <div class="body">
+        <a class="ig-head" href="https://www.instagram.com/bulletmicrodrama/" target="_blank" rel="noopener">
+          <div class="ig-av"><div style="background:#000 url(logos/bullet.jpg) center/cover"></div></div>
+          <div class="ig-nums"><div><b>1.3M</b><small>followers</small></div><div><b>7</b><small>pages</small></div><div><b>40M+</b><small>views / 2 wks</small></div></div>
+        </a>
+        <div class="ig-name">Bullet · ZEE5's microdrama app</div>
+        <div class="ig-bio">The main page. I run it along with every Bullet language page below.</div>
+        <a class="cta" href="https://www.instagram.com/bulletmicrodrama/" target="_blank" rel="noopener">Open @bulletmicrodrama ↗</a>
+
+        <h4 style="margin-top:26px">Other pages I run</h4>
+        <div id="ig-pages"></div>
+
+        <h4>Also worked on</h4>
+        <a class="acct" href="https://www.instagram.com/paytm/" target="_blank" rel="noopener"><div class="ring"><div style="background:#00baf2">PTM</div></div><div><h6>@paytm</h6><p>Paytm · main page</p></div><span class="chev">↗</span></a>
+        <a class="acct" href="https://www.instagram.com/cnbctv18india/" target="_blank" rel="noopener"><div class="ring"><div style="background:#0b3d91">CNBC</div></div><div><h6>@cnbctv18india</h6><p>CNBC-TV18 · main page</p></div><span class="chev">↗</span></a>
+      </div>
+    </section>
+
+    <section class="sheet" id="paytm">
+      <div class="bar"><button class="back" data-back="insta">‹ Instagram</button><h3>Paytm</h3></div>
+      <div class="body">
+        <div class="card">
+          <span class="k">Jun – Sep 2026 · Management Trainee</span>
+          <h5>Brand & campaign management</h5>
+          <ul>
+            <li>Supported brand and campaign work across Paytm's consumer platform.</li>
+            <li>Maintained the quarterly campaign calendar with marketing, design and business teams.</li>
+            <li>Tracked POs, invoices and vendors for smooth campaign delivery.</li>
+          </ul>
         </div>
-        <div class="cs-body">
-          <div class="cs-row">
-            <div class="cs-fact">
-              <div class="cfl">RESULT</div>
-              <div class="cfv">2,000+ followers grown from scratch</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">METHOD</div>
-              <div class="cfv">Brand positioning + consistent B2B content</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">ALSO</div>
-              <div class="cfv">500+ early organic impressions on new pages</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">SKILLS</div>
-              <div class="cfv">LinkedIn, organic growth, platform insights</div>
-            </div>
+        <a class="cta" href="https://www.instagram.com/paytm/" target="_blank" rel="noopener">View @paytm ↗</a>
+      </div>
+    </section>
+
+    <section class="sheet" id="cnbc">
+      <div class="bar"><button class="back" data-back="insta">‹ Instagram</button><h3>CNBC-TV18</h3></div>
+      <div class="body">
+        <div class="card">
+          <span class="k">Jan – Apr 2025 · Content Strategist</span>
+          <h5>Social-first business news</h5>
+          <ul>
+            <li>Turned trending market topics into short, platform-native posts.</li>
+            <li>Built reels, post ideas and captions with trending hooks and visual storytelling.</li>
+            <li>Tracked real-time news trends to match what the audience was watching.</li>
+          </ul>
+          <div class="tags"><span>Reels</span><span>Captions</span><span>Trend monitoring</span></div>
+        </div>
+        <a class="cta" href="https://www.instagram.com/cnbctv18india/" target="_blank" rel="noopener">View @cnbctv18india ↗</a>
+      </div>
+    </section>
+
+    <section class="sheet" id="optim">
+      <div class="bar"><button class="back" data-back="insta">‹ Instagram</button><h3>Optiminastic</h3></div>
+      <div class="body">
+        <div class="card">
+          <span class="k">May – Sep 2025 · Digital Marketing Intern</span>
+          <h5>Agency content & decks</h5>
+          <ul>
+            <li>Created platform-specific creatives, captions and copy for FMCG and pharma clients.</li>
+            <li>Built pitch decks covering audience strategy, content formats and platform plans.</li>
+            <li>Turned client briefs into pitch-ready assets across several accounts.</li>
+          </ul>
+          <div class="tags"><span>Zepto</span><span>Glenmark</span><span>Pitch decks</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="brands">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Brands</h3></div>
+      <div class="body">
+        <label class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg><input id="brandSearch" placeholder="Search brands"></label>
+        <div class="logos" id="logos"></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="brand">
+      <div class="bar"><button class="back" data-back="brands">‹ Brands</button><h3 id="brandTitle">Brand</h3></div>
+      <div class="body" id="brandBody"></div>
+    </section>
+
+    <section class="sheet" id="cases">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Case Studies</h3></div>
+      <div class="body">
+        <div class="card">
+          <span class="k">Growth · Troy Groups</span>
+          <h5>LinkedIn: 0 → 2,000+ followers</h5>
+          <div class="row"><span>Result</span><span>2,000+ followers, built from scratch</span></div>
+          <div class="row"><span>Method</span><span>Brand positioning and consistent B2B content</span></div>
+        </div>
+        <div class="card">
+          <span class="k">Website · Troy Groups</span>
+          <h5>Website redesign</h5>
+          <div class="row"><span>Objective</span><span>Clearer navigation and service communication</span></div>
+          <div class="row"><span>My role</span><span>Content structure, layout planning, UX</span></div>
+          <div class="row"><span>Tools</span><span>GA4, SEO/SEM, content optimisation</span></div>
+        </div>
+        <div class="card">
+          <span class="k">Campaign · Zepto × Optiminastic</span>
+          <h5>Zepto festive campaign</h5>
+          <div class="row"><span>Objective</span><span>Festive recall for Diwali & Navratri</span></div>
+          <div class="row"><span>My role</span><span>Ideation, copy direction, cultural hooks, OOH concepts</span></div>
+          <div class="row"><span>Execution</span><span>Humour-led, local language, OOH and social-first</span></div>
+        </div>
+        <div class="card">
+          <span class="k">Brand · Glenmark × Optiminastic</span>
+          <h5>Glenmark healthcare communication</h5>
+          <div class="row"><span>Objective</span><span>Brand-safe pharma comms for CPHI Frankfurt</span></div>
+          <div class="row"><span>My role</span><span>Social & event creatives, copy, visual consistency</span></div>
+          <div class="row"><span>Focus</span><span>Trust, clarity, healthcare tone</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" id="influencer">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Influencer</h3></div>
+      <div class="body">
+        <div class="card">
+          <span class="k">ZEE5 · Bullet</span>
+          <h5>A creator bench from 152K to 41.5M</h5>
+          <div class="stats"><div class="stat"><b>3–4</b><small>collabs / week</small></div><div class="stat"><b>₹50L</b><small>monthly budget</small></div><div class="stat"><b>8</b><small>creators below</small></div></div>
+        </div>
+        <h4>Creators I've worked with</h4>
+        <div id="creators"></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="photos">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Photos</h3></div>
+      <div class="body">
+        <h4>Personal</h4>
+        <div class="albums" id="personalAlbums"></div>
+        <h4>Events</h4>
+        <div class="albums" id="eventAlbums"></div>
+        <h4>Brand work</h4>
+        <div class="albums" id="workAlbums"></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="album">
+      <div class="bar"><button class="back" data-back="photos">‹ Photos</button><h3 id="albumTitle">Album</h3></div>
+      <div class="body" id="albumBody"></div>
+    </section>
+
+    <section class="sheet" id="resume">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Resume</h3></div>
+      <div class="body">
+        <h4>Experience</h4>
+        <div class="tl">
+          <div class="t now"><small>Aug 2026 – Present</small><br><b>Brand Management Intern</b><p>Zee Entertainment · ZEE5 Bullet</p></div>
+          <div class="t"><small>Jun – Sep 2026</small><br><b>Management Trainee</b><p>Paytm</p></div>
+          <div class="t"><small>Oct 2025 – Jun 2026</small><br><b>Marketing Executive</b><p>Troy Groups</p></div>
+          <div class="t"><small>May – Sep 2025</small><br><b>Digital Marketing Intern</b><p>Optiminastic</p></div>
+          <div class="t"><small>Jan – Apr 2025</small><br><b>Social Media Content Strategist</b><p>CNBC News18</p></div>
+        </div>
+        <h4>Education</h4>
+        <div class="card"><h5 style="margin:0">BMS, Marketing</h5><p>Thakur College of Science and Commerce, Mumbai</p></div>
+        <h4>Skills</h4>
+        <div class="tags">
+          <span>Brand strategy</span><span>Campaign planning</span><span>Brand integrations</span><span>Creator partnerships</span><span>Google Analytics</span><span>Excel / Sheets</span><span>Vendor & PO tracking</span><span>Pitch decks</span><span>Meta Business Suite</span><span>Canva</span>
+        </div>
+        <h4>Certifications</h4>
+        <div class="tags"><span>Meta Social Media Marketing</span><span>Canva Design School</span><span>Startup India</span></div>
+        <a class="cta" href="https://drive.google.com/file/d/1GnjY0P6DyIdc_02MY-7m8YFgsX4yBjti/view?usp=sharing" target="_blank" rel="noopener">Open resume PDF ↗</a>
+      </div>
+    </section>
+
+    <section class="sheet" id="about">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>About</h3></div>
+      <div class="body">
+        <div class="hero">Tanush <em>Shah</em></div>
+        <p class="lead">Brand manager in Mumbai. At ZEE5 I run Bullet's brand across seven languages: 40M+ views every two weeks, a ₹50L monthly creator budget, and integrations for Cadbury and JK Cement. Before that: CNBC-TV18, Zepto and Glenmark at Optiminastic, Troy Groups and Paytm.</p>
+        <div class="stats" style="margin-top:20px"><div class="stat"><b>40M+</b><small>views / 2 wks</small></div><div class="stat"><b>9</b><small>brands</small></div><div class="stat"><b>3–4</b><small>collabs / week</small></div></div>
+        <h4>What I do</h4>
+        <div class="tags"><span>Brand solutions</span><span>Campaign management</span><span>Brand integrations</span><span>Creator partnerships</span><span>Performance insights</span><span>Social</span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="bullet">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Bullet</h3></div>
+      <div class="body">
+        <div class="card" style="background:linear-gradient(150deg,#b3170b,#2a0b08)">
+          <span class="k" style="color:#ffd2cc">Aug 2026 – Present · Zee Entertainment</span>
+          <h5>Brand Management, ZEE5 Bullet</h5>
+          <p style="color:#ffe2de">ZEE5's microdrama app. I run its brand across seven languages: the content, the creators and the brand partners.</p>
+          <div class="stats"><div class="stat" style="background:rgba(0,0,0,.25)"><b>40M+</b><small>views / 2 wks</small></div><div class="stat" style="background:rgba(0,0,0,.25)"><b>1.3M</b><small>flagship followers</small></div><div class="stat" style="background:rgba(0,0,0,.25)"><b>₹50L</b><small>monthly creator budget</small></div></div>
+          <ul>
+            <li style="color:#ffe2de"><b>Brand solutions:</b> delivered integrations for Cadbury and JK Cement.</li>
+            <li style="color:#ffe2de"><b>Campaigns:</b> led Bullet's festive campaigns and the LinkedIn campaigns for Bullet and Trinetra, ZEE5's AI video platform.</li>
+            <li style="color:#ffe2de"><b>Creators:</b> 3–4 collabs every week, with talent up to Parineeti Chopra.</li>
+            <li style="color:#ffe2de"><b>Operations:</b> I own the flow from producers to publishing (posters, trailers, sneak peeks, artist bytes) across all 7 pages.</li>
+          </ul>
+        </div>
+        <a class="cta" data-open="brandsol" href="#">See the brand solutions work</a>
+      </div>
+    </section>
+
+    <section class="sheet" id="fitness">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>WHOOP</h3></div>
+      <div class="body">
+        <h4>All-time highlights · tracked on WHOOP</h4>
+        <div class="card">
+          <div class="rings">
+            <div><div class="ringw"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2a2a31" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#8fa9c4" stroke-width="3" stroke-linecap="round" stroke-dasharray="81.8 97.4"/></svg><b>84%</b></div><p>Best Sleep</p></div>
+            <div><div class="ringw"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2a2a31" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#3ddc84" stroke-width="3" stroke-linecap="round" stroke-dasharray="90.6 97.4"/></svg><b>93%</b></div><p>Peak Recovery</p></div>
+            <div><div class="ringw"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2a2a31" stroke-width="3"/><circle cx="18" cy="18" r="15.5" fill="none" stroke="#3ea6ff" stroke-width="3" stroke-linecap="round" stroke-dasharray="88.1 97.4"/></svg><b>19.0</b></div><p>Max Strain</p></div>
           </div>
         </div>
-      </div>
-
-      <!-- Case Study 2: Troy Website -->
-      <div class="cs-card" style="border-color:rgba(0,245,255,0.2)">
-        <div class="cs-header">
-          <div class="cs-type">WEBSITE CASE STUDY · TROY GROUPS</div>
-          <div class="cs-name" style="color:var(--cyan)">Website Redesign<br>& Performance</div>
+        <h4>Badges</h4>
+        <div class="card"><div class="badges">
+          <div><b>10</b><p>Pump Pro</p><small>Top 2%</small></div>
+          <div><b>10</b><p>Runner's High</p><small>Top 19%</small></div>
+          <div><b>100</b><p>Walk Star</p><small>Top 19%</small></div>
+        </div></div>
+        <h4>Streaks</h4>
+        <div class="stats" style="margin-top:0"><div class="stat"><b>3 days</b><small>70%+ sleep</small></div><div class="stat"><b>3 days</b><small>green recovery</small></div><div class="stat"><b>8 days</b><small>10+ strain</small></div></div>
+        <h4>Notable stats</h4>
+        <div class="card">
+          <div class="row"><span>Lowest RHR</span><span><b>46</b> bpm</span></div>
+          <div class="row"><span>Highest HRV</span><span><b>80</b> ms</span></div>
+          <div class="row"><span>Max HR</span><span><b>188</b> bpm</span></div>
+          <div class="row"><span>Longest sleep</span><span><b>9:16</b> hr</span></div>
         </div>
-        <div class="cs-body">
-          <div class="cs-row">
-            <div class="cs-fact">
-              <div class="cfl">OBJECTIVE</div>
-              <div class="cfv">Improve clarity, navigation & digital credibility</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">MY ROLE</div>
-              <div class="cfv">Content structuring, layout planning, UX thinking</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">RESULT</div>
-              <div class="cfv">Improved user flow & engagement signals</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">TOOLS</div>
-              <div class="cfv">GA4, content optimisation, digital reporting</div>
-            </div>
-          </div>
+        <h4>Activity · 231 total</h4>
+        <div class="card">
+          <div class="act"><div><b>Walking · 5.8 avg strain</b><span>133x</span></div><div class="bar2"><i style="width:100%"></i></div></div>
+          <div class="act"><div><b>Activity · 5.8 avg strain</b><span>54x</span></div><div class="bar2"><i style="width:40.6%"></i></div></div>
+          <div class="act"><div><b>Bodybuilding · 11.6 avg strain</b><span>23x</span></div><div class="bar2"><i style="width:17.3%"></i></div></div>
         </div>
       </div>
+    </section>
 
-      <!-- Case Study 3: Zepto -->
-      <div class="cs-card" style="border-color:rgba(255,107,43,0.2)">
-        <div class="cs-header">
-          <div class="cs-type">CAMPAIGN CASE STUDY · ZEPTO × OPTIMINASTIC</div>
-          <div class="cs-name" style="color:var(--orange)">Zepto Festive<br>Campaign Strategy</div>
+    <section class="sheet" id="contact">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Contact</h3></div>
+      <div class="body">
+        <div class="hero">Let's <em>talk.</em></div>
+        <p class="lead" style="margin-bottom:20px">Open to brand management, brand solutions and campaign roles.</p>
+        <a class="cbtn" href="mailto:tanushshah1404@gmail.com"><div class="ic i-mail"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6"><rect x="5" y="8" width="22" height="16" rx="3"/><path d="M6 10l10 7 10-7"/></svg></div><div><small>Email</small><b>tanushshah1404@gmail.com</b></div></a>
+        <a class="cbtn" href="tel:+918652223193"><div class="ic i-call"><svg viewBox="0 0 32 32" fill="#fff"><path d="M11 5l3 6-2.5 2.5a15 15 0 0 0 7 7L21 18l6 3-1 4.5c-.3 1-1.2 1.5-2.2 1.5C13.5 26.5 5.5 18.5 5 8.2 5 7.2 5.5 6.3 6.5 6z"/></svg></div><div><small>Phone</small><b>+91 86522 23193</b></div></a>
+        <a class="cbtn" href="https://www.linkedin.com/in/tanush-shah-33b81a196" target="_blank" rel="noopener"><div class="ic i-li"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M5 23l7-7 5 4 10-11"/></svg></div><div><small>LinkedIn</small><b>tanush-shah-33b81a196</b></div></a>
+      </div>
+    </section>
+
+
+    <section class="sheet" id="brandsol">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Brand Solutions</h3></div>
+      <div class="body">
+        <div class="card" style="background:linear-gradient(150deg,#3a1f78,#15101f)">
+          <span class="k" style="color:#d9c8ff">What a brand gets with Bullet</span>
+          <h5>One partner, seven languages</h5>
+          <p style="color:#e6dcff">Most brands buy regional reach market by market. On Bullet they get it through one partner: a flagship audience, six regional pages and a creator bench, all run by one team.</p>
+          <div class="stats"><div class="stat" style="background:rgba(0,0,0,.25)"><b>7</b><small>language pages</small></div><div class="stat" style="background:rgba(0,0,0,.25)"><b>40M+</b><small>views / 2 wks</small></div><div class="stat" style="background:rgba(0,0,0,.25)"><b>3–4</b><small>creator collabs / wk</small></div></div>
         </div>
-        <div class="cs-body">
-          <div class="cs-row">
-            <div class="cs-fact">
-              <div class="cfl">OBJECTIVE</div>
-              <div class="cfv">Festive recall for Diwali/Navratri — quick commerce</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">MY ROLE</div>
-              <div class="cfv">Campaign ideation, copy direction, cultural hooks, OOH concepts</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">EXECUTION</div>
-              <div class="cfv">Humor-led, local language, OOH + social-first ideas</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">SKILLS</div>
-              <div class="cfv">Cultural marketing, OOH, copywriting, deck building</div>
-            </div>
-          </div>
+        <div class="card">
+          <div class="case-h"><div class="lg"><img src="logos/cadbury.png" alt="Cadbury"></div><div><h5>Cadbury × Bullet</h5><p>Brand integration · ZEE5 Bullet</p></div></div>
+          <div class="step"><i>1</i><div><b>The partner</b><div>Cadbury, one of India's most-loved FMCG brands, came on board as an integration partner on Bullet.</div></div></div>
+          <div class="step"><i>2</i><div><b>The platform</b><div>A 1.3M-follower flagship plus six regional pages doing 40M+ views every two weeks. That's national and regional reach in one deal.</div></div></div>
+          <div class="step"><i>3</i><div><b>What I delivered</b><div>I took the integration live through the producer-to-publishing pipeline I run across all seven pages.</div></div></div>
+        </div>
+        <div class="card">
+          <div class="case-h"><div class="lg"><img src="logos/jkcement.png" alt="JK Cement"></div><div><h5>JK Cement × Bullet</h5><p>Brand integration · ZEE5 Bullet</p></div></div>
+          <div class="step"><i>1</i><div><b>The partner</b><div>JK Cement, a building-materials brand, chose an entertainment platform to reach a mass audience.</div></div></div>
+          <div class="step"><i>2</i><div><b>What I delivered</b><div>I delivered the integration on Bullet, from content flow to publishing.</div></div></div>
+          <div class="step"><i>3</i><div><b>Why it matters</b><div>A cement brand and a chocolate brand on the same platform shows the range Bullet sells to, from FMCG to infrastructure.</div></div></div>
         </div>
       </div>
+    </section>
 
-      <!-- Case Study 4: Glenmark -->
-      <div class="cs-card" style="border-color:rgba(57,255,20,0.2)">
-        <div class="cs-header">
-          <div class="cs-type">BRAND CASE STUDY · GLENMARK × OPTIMINASTIC</div>
-          <div class="cs-name" style="color:var(--green)">Glenmark: Healthcare<br>Communication</div>
+    <section class="sheet" id="campaigns">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Campaigns</h3></div>
+      <div class="body">
+        <div class="card">
+          <div class="case-h"><div class="lg" style="background:#000;padding:0;overflow:hidden"><img src="logos/bullet.jpg" alt="Bullet" style="width:100%;height:100%;object-fit:cover"></div><div><h5>Mom Talks with Parineeti Chopra</h5><p>Event campaign · ZEE5 Bullet</p></div></div>
+          <div class="step"><i>1</i><div><b>The partnership</b><div>Bullet × Mom Talks: an on-ground event that put the app in front of an audience of mothers.</div></div></div>
+          <div class="step"><i>2</i><div><b>The talent</b><div>Parineeti Chopra, with 41.5M Instagram followers, as the face of the event.</div></div></div>
+          <div class="step"><i>3</i><div><b>Execution</b><div>Co-branded Bullet × Mom Talks backdrops and a live multi-camera production, run as a full shoot.</div></div></div>
+          <div class="strip"><img src="img/momtalks1.jpg" alt=""><img src="img/momtalks2.jpg" alt=""><img src="img/momtalks3.jpg" alt=""></div>
         </div>
-        <div class="cs-body">
-          <div class="cs-row">
-            <div class="cs-fact">
-              <div class="cfl">OBJECTIVE</div>
-              <div class="cfv">Brand-safe pharma communication for CPHI Frankfurt</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">MY ROLE</div>
-              <div class="cfv">Social/event creatives, copy direction, visual consistency</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">RESULT</div>
-              <div class="cfv">Campaign-ready assets for CPHI Frankfurt & healthcare social</div>
-            </div>
-            <div class="cs-fact">
-              <div class="cfl">SKILLS</div>
-              <div class="cfv">Pharma comms, brand safety, event marketing</div>
-            </div>
-          </div>
+        <div class="card">
+          <div class="case-h"><div class="lg" style="background:#000;padding:0;overflow:hidden"><img src="logos/bullet.jpg" alt="Bullet" style="width:100%;height:100%;object-fit:cover"></div><div><h5>Festive & LinkedIn campaigns</h5><p>ZEE5 Bullet & Trinetra</p></div></div>
+          <div class="step"><i>1</i><div><b>Festive</b><div>Led Bullet's festive campaigns across its seven language pages.</div></div></div>
+          <div class="step"><i>2</i><div><b>LinkedIn</b><div>Led the LinkedIn campaigns for Bullet and for Trinetra, ZEE5's AI video platform, taking both to an industry and B2B audience.</div></div></div>
+        </div>
+        <div class="card">
+          <div class="case-h"><div class="lg"><img src="logos/zepto.png" alt="Zepto"></div><div><h5>Zepto festive campaign</h5><p>Agency · Optiminastic</p></div></div>
+          <div class="step"><i>1</i><div><b>Objective</b><div>Own festive recall through Diwali and Navratri.</div></div></div>
+          <div class="step"><i>2</i><div><b>Big idea</b><div>Make quick commerce feel local: humour-led, local-language copy with cultural hooks people actually use.</div></div></div>
+          <div class="step"><i>3</i><div><b>Execution</b><div>OOH and social-first creatives built from the same idea.</div></div></div>
+          <div class="step"><i>4</i><div><b>My role</b><div>Ideation, copy direction, cultural hooks and the OOH concepts.</div></div></div>
+          <div class="strip"><img src="img/ooh1.jpeg" alt=""><img src="img/ooh2.jpeg" alt=""><img src="img/ooh4.jpeg" alt=""></div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <!-- CAMPAIGNS -->
-  <div class="window t-cyan" id="win-campaigns">
-    <div class="win-bar">
-      <span class="win-title">CAMPAIGNS.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--cyan)">Campaign Work</div>
-      <div class="big-title" style="color:var(--cyan)">CAMPAIGN<br>RECORD</div>
-
-      <div class="sc-row">
-        <div class="sc" style="border-color:rgba(0,245,255,0.2)">
-          <div class="scn" style="color:var(--cyan)">5+</div>
-          <div class="scl">Campaign & digital case studies</div>
+    <section class="sheet" id="insights">
+      <div class="bar"><button class="back" data-close>‹ Home</button><h3>Insights</h3></div>
+      <div class="body">
+        <h4>The scale I operate at</h4>
+        <div class="kpis">
+          <div class="kpi"><small>Views</small><b>40M+</b><span>every 2 weeks</span></div>
+          <div class="kpi"><small>Flagship</small><b>1.3M</b><span>followers</span></div>
+          <div class="kpi"><small>Network</small><b>7</b><span>language pages</span></div>
+          <div class="kpi"><small>Creator spend</small><b>₹50L</b><span>a month · 3–4 collabs / wk</span></div>
         </div>
-        <div class="sc" style="border-color:rgba(0,245,255,0.2)">
-          <div class="scn" style="color:var(--cyan)">2K+</div>
-          <div class="scl">LinkedIn followers grown organically</div>
+        <h4>How I use data</h4>
+        <div class="dec">
+          <div class="r"><span>Read</span><div>Social performance data across all seven Bullet pages.</div></div>
+          <div class="r"><span>Decide</span><div>Shift content strategy toward what the numbers reward: faster turnaround, more creator collabs, deeper content.</div></div>
+          <div class="r"><span>Ship</span><div>Run it through the producer-to-publishing pipeline I own, then read again.</div></div>
         </div>
-        <div class="sc" style="border-color:rgba(0,245,255,0.2)">
-          <div class="scn" style="color:var(--cyan)">500+</div>
-          <div class="scl">Early organic impressions</div>
+        <h4>How I run budgets</h4>
+        <div class="dec">
+          <div class="r"><span>Bullet</span><div>₹50L monthly creator budget spread across 3–4 collabs a week.</div></div>
+          <div class="r"><span>Paytm</span><div>Kept the quarterly campaign calendar across marketing, design and business teams, and tracked POs, invoices and vendors so campaigns shipped on time.</div></div>
         </div>
-        <div class="sc" style="border-color:rgba(0,245,255,0.2)">
-          <div class="scn" style="color:var(--cyan)">3</div>
-          <div class="scl">Major brand clients handled</div>
+        <h4>Growth from zero</h4>
+        <div class="dec">
+          <div class="r"><span>Troy</span><div>Took Troy Groups' LinkedIn from 0 to 2,000+ followers with positioning and consistent B2B content.</div></div>
         </div>
       </div>
+    </section>
 
-      <div class="pcard" style="border-color:rgba(255,229,0,0.2)">
-        <div class="pc-type">QUICK COMMERCE · FESTIVE · OOH + SOCIAL</div>
-        <div class="pc-name" style="color:var(--yellow)">ZEPTO</div>
-        <div class="pc-text">Festive campaign ideation for Diwali and Navratri. Humor-led, culturally sharp copy. OOH and social-first execution concepts. Built full campaign deck assets at Optiminastic — from brief to final pitch-ready routes.</div>
-        <div class="pc-tags">
-          <div class="ptag">Cultural Marketing</div>
-          <div class="ptag">OOH Thinking</div>
-          <div class="ptag">Festive Campaigns</div>
-          <div class="ptag">Copywriting</div>
-          <div class="ptag">Deck Building</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(57,255,20,0.2)">
-        <div class="pc-type">PHARMA · HEALTHCARE · EVENT + SOCIAL</div>
-        <div class="pc-name" style="color:var(--green)">GLENMARK</div>
-        <div class="pc-text">Brand-safe social and event communication for CPHI Frankfurt and ongoing healthcare digital campaigns. Balanced clinical trust with engaging visual communication. Maintained strict brand tone throughout.</div>
-        <div class="pc-tags">
-          <div class="ptag">Pharma Communication</div>
-          <div class="ptag">Event Marketing</div>
-          <div class="ptag">Brand Safety</div>
-          <div class="ptag">Visual Consistency</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(191,95,255,0.2)">
-        <div class="pc-type">B2B · EVENTS · BRAND COMMUNICATION</div>
-        <div class="pc-name" style="color:var(--purple)">TROY GROUPS</div>
-        <div class="pc-text">End-to-end digital campaign management. LinkedIn page built from zero to 2,000+ followers. Website restructured for clarity and performance. Riyadh investment event communication built for international audience.</div>
-        <div class="pc-tags">
-          <div class="ptag">B2B Content</div>
-          <div class="ptag">LinkedIn Growth</div>
-          <div class="ptag">Event Comms</div>
-          <div class="ptag">Website Strategy</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- DIGITAL & CONTENT -->
-  <div class="window t-orange" id="win-digital">
-    <div class="win-bar">
-      <span class="win-title">DIGITAL_&_CONTENT.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--orange)">Digital Work</div>
-      <div class="big-title" style="color:var(--orange)">DIGITAL &<br>CONTENT</div>
-      <div class="body-text">Currently running full digital operations at Troy Groups — SEO/SEM, Google Analytics, content strategy, social media, and website performance. Previously built social-first content for a national media brand.</div>
-
-      <div class="sc-row">
-        <div class="sc" style="border-color:rgba(255,107,43,0.3)">
-          <div class="scn" style="color:var(--orange)">2K+</div>
-          <div class="scl">LinkedIn followers built from zero</div>
-        </div>
-        <div class="sc" style="border-color:rgba(255,107,43,0.3)">
-          <div class="scn" style="color:var(--orange)">500+</div>
-          <div class="scl">Organic impressions on new pages</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(255,107,43,0.3)">
-        <div class="pc-type">CURRENT · TROY GROUPS</div>
-        <div class="pc-name" style="color:var(--orange)">Digital Marketing</div>
-        <div class="pc-text">End-to-end digital marketing execution. SEO/SEM keyword research and content optimisation. Google Analytics — tracking traffic, engagement trends, and performance insights. Social media pages launched from scratch across platforms. Website sections restructured for clarity, navigation, and user flow. Coordinated between design, strategy, and business teams to deliver digital assets across multiple touchpoints.</div>
-        <div class="pc-tags">
-          <div class="ptag">SEO / SEM</div>
-          <div class="ptag">Google Analytics (GA4)</div>
-          <div class="ptag">Meta Business Suite</div>
-          <div class="ptag">LinkedIn Strategy</div>
-          <div class="ptag">Content Planning</div>
-          <div class="ptag">Website Strategy</div>
-          <div class="ptag">Social Media Management</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(255,107,43,0.3)">
-        <div class="pc-type">PROJECT · CNBC NEWS18</div>
-        <div class="pc-name" style="color:var(--orange)">Social Media Content Strategy</div>
-        <div class="pc-text">Short-form business and finance content strategy for a national media brand. Developed reels, post ideas, captions, and social-first content concepts using trending hooks and visual storytelling. Monitored real-time news trends and platform behaviour to align content with audience interest and organic engagement potential.</div>
-        <div class="pc-tags">
-          <div class="ptag">Short-form Content</div>
-          <div class="ptag">Reels Planning</div>
-          <div class="ptag">Social-first Strategy</div>
-          <div class="ptag">Trend Monitoring</div>
-          <div class="ptag">Caption Writing</div>
-          <div class="ptag">Platform-native Content</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(255,107,43,0.3)">
-        <div class="pc-type">AGENCY · OPTIMINASTIC</div>
-        <div class="pc-name" style="color:var(--orange)">Campaign Content & Decks</div>
-        <div class="pc-text">Built multiple creative decks and pitch presentations covering audience insights, campaign ideas, content formats, cultural hooks, and platform execution plans. Created platform-specific creatives, captions, and campaign copy for FMCG and pharma clients — adapting tone, brand voice, and visual direction per brief.</div>
-        <div class="pc-tags">
-          <div class="ptag">Pitch Decks</div>
-          <div class="ptag">Campaign Copy</div>
-          <div class="ptag">FMCG Content</div>
-          <div class="ptag">Pharma Content</div>
-          <div class="ptag">Multi-format Creatives</div>
-        </div>
-      </div>
-
-      <div class="band" style="background:var(--orange)">
-        <div class="bt" style="color:#fff">Google Ads · Meta Business Suite · GA4 · SEO/SEM · Instagram · LinkedIn</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- INFLUENCER -->
-  <div class="window t-green" id="win-influencer">
-    <div class="win-bar">
-      <span class="win-title">INFLUENCER.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--green)">Creator Economy</div>
-      <div class="big-title" style="color:var(--green)">INFLUENCER<br>MARKETING</div>
-      <div class="body-text">Agency execution, startup advisory, and building my own brand in the creator/experience space. I understand influencer marketing from multiple angles — not just how to run campaigns, but how to build communities around them.</div>
-
-      <div class="pcard" style="border-color:rgba(57,255,20,0.25)">
-        <div class="pc-type">STARTUP ADVISORY · ACTIVE</div>
-        <div class="pc-name" style="color:var(--green)">KISMAT</div>
-        <div class="pc-text">Advisor and collaborator for Kismat — a social experience startup in the strangers-meeting space backed by a 400K+ follower influencer. Involved in brand direction, community strategy, and growth thinking. Working closely with the founder on how to build and scale a creator-led community brand.</div>
-        <div class="pc-tags">
-          <div class="ptag">Influencer Advisory</div>
-          <div class="ptag">Creator-led Brand</div>
-          <div class="ptag">Community Strategy</div>
-          <div class="ptag">400K+ Audience</div>
-          <div class="ptag">Brand Direction</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(57,255,20,0.25)">
-        <div class="pc-type">FOUNDER · OWN STARTUP</div>
-        <div class="pc-name" style="color:var(--green)">BOMBAY CIRCLES</div>
-        <div class="pc-text">Built my own social experience brand from scratch. Curated group experiences for strangers in Mumbai, targeting the 20–35 demographic. Handles brand identity, community building, content strategy, and influencer partnerships. Pre-launch with waitlist live.</div>
-        <div class="pc-tags">
-          <div class="ptag">Founder</div>
-          <div class="ptag">Brand Building</div>
-          <div class="ptag">Community Marketing</div>
-          <div class="ptag">Social Experience</div>
-          <div class="ptag">Mumbai</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(57,255,20,0.25)">
-        <div class="pc-type">AGENCY SIDE · OPTIMINASTIC</div>
-        <div class="pc-name" style="color:var(--green)">Creator Campaigns</div>
-        <div class="pc-text">Brief development, creator collaboration support, brand fit evaluation, and campaign coordination across multiple client accounts. Converted client briefs into pitch-ready campaign assets with creator-first thinking.</div>
-        <div class="pc-tags">
-          <div class="ptag">Creator Briefing</div>
-          <div class="ptag">Brand Fit</div>
-          <div class="ptag">Campaign Coordination</div>
-          <div class="ptag">Brief Development</div>
-        </div>
-      </div>
-
-      <div class="pcard" style="border-color:rgba(57,255,20,0.25)">
-        <div class="pc-type">BRAND SIDE · TROY GROUPS</div>
-        <div class="pc-name" style="color:var(--green)">Organic Social Growth</div>
-        <div class="pc-text">Built LinkedIn presence from 0 to 2,000+ followers. No paid boost. Pure organic content strategy, consistent posting, and community engagement. Launched new social pages with 500+ early impressions.</div>
-        <div class="pc-tags">
-          <div class="ptag">Organic Growth</div>
-          <div class="ptag">LinkedIn Strategy</div>
-          <div class="ptag">Content Calendar</div>
-          <div class="ptag">Community Building</div>
-        </div>
-      </div>
-
-      <div class="band" style="background:var(--green)">
-        <div class="bt" style="color:#000">Agency ops · Startup advisory · Own brand. All three sides.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- CREATIVE WORK -->
-  <div class="window t-purple" id="win-creative">
-    <div class="win-bar">
-      <span class="win-title">CREATIVE_WORK.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--purple)">Visual Range</div>
-      <div class="big-title" style="color:var(--purple)">CREATIVE<br>WORK</div>
-      <div class="body-text">OOH campaigns, event communication, pharma creatives, B2B event assets. One skillset adapted across quick commerce, healthcare, and high-net-worth investor audiences.</div>
-
-      <div class="eyebrow" style="color:var(--purple);margin-bottom:8px">OOH & CAMPAIGN CREATIVES</div>
-      <div class="img-grid" style="margin-bottom:16px">
-        <img src="OOH&CC_1.jpeg" alt="OOH Billboard Campaign" style="grid-column:1/-1;height:160px;object-fit:contain;background:#111;">
-        <img src="OOH&CC_2.jpeg" alt="Multi-brand OOH Strip" style="height:110px;object-fit:contain;background:#111;">
-        <img src="OOH&CC_3.jpeg" alt="Festive OOH Billboard" style="height:110px;object-fit:contain;background:#111;">
-        <img src="OOH&CC_4.jpeg" alt="Street Installation" style="grid-column:1/-1;height:150px;object-fit:contain;background:#111;">
-      </div>
-
-      <div class="eyebrow" style="color:var(--purple);margin-bottom:8px">PHARMA & HEALTHCARE</div>
-      <div class="img-grid" style="margin-bottom:16px">
-        <img src="P&H_1.jpeg" alt="CPHI Frankfurt Event" style="height:120px;object-fit:contain;background:#111;">
-        <img src="P&H_2.jpeg" alt="Healthcare Brand Creative" style="height:120px;object-fit:contain;background:#111;">
-      </div>
-
-      <div class="eyebrow" style="color:var(--purple);margin-bottom:8px">B2B EVENT MARKETING</div>
-      <div class="img-grid" style="margin-bottom:16px">
-        <img src="B2B_1.webp" alt="Riyadh Investment Event" style="height:120px;object-fit:contain;background:#111;">
-        <img src="B2B_2.jpeg" alt="Private Investor Dinner Abu Dhabi" style="height:120px;object-fit:contain;background:#111;">
-      </div>
-
-      <div class="band" style="background:rgba(191,95,255,0.15); border:1px solid rgba(191,95,255,0.3)">
-        <div class="bt" style="color:var(--purple)">OOH · Pharma · B2B Events · Social · Pitch Decks</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- RESUME & SKILLS -->
-  <div class="window t-red" id="win-resume">
-    <div class="win-bar">
-      <span class="win-title">RESUME_&_SKILLS.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--red)">Full Timeline</div>
-      <div class="big-title" style="color:var(--red)">RESUME &<br>SKILLS</div>
-
-      <div class="eyebrow" style="color:var(--red);margin-bottom:8px">Experience</div>
-      <div class="rline">
-        <div>
-          <div class="rl-title">Marketing Executive</div>
-          <div class="rl-co">TROY GROUPS · Mumbai</div>
-        </div>
-        <div class="rl-date">Oct 2025<br>Present</div>
-      </div>
-      <div class="rline">
-        <div>
-          <div class="rl-title">Digital Marketing Intern</div>
-          <div class="rl-co">OPTIMINASTIC · Mumbai</div>
-        </div>
-        <div class="rl-date">May–Sep<br>2025</div>
-      </div>
-      <div class="rline">
-        <div>
-          <div class="rl-title">Social Media Content Strategist</div>
-          <div class="rl-co">CNBC NEWS18 · Mumbai</div>
-        </div>
-        <div class="rl-date">Jan–Apr<br>2025</div>
-      </div>
-
-      <div style="height:14px"></div>
-      <div class="eyebrow" style="color:var(--red);margin-bottom:8px">Education</div>
-      <div class="rline">
-        <div>
-          <div class="rl-title">BMS (Major: Marketing)</div>
-          <div class="rl-co">Thakur College of Science & Commerce</div>
-        </div>
-        <div class="rl-date">2023<br>2026</div>
-      </div>
-
-      <div style="height:14px"></div>
-      <div class="eyebrow" style="color:var(--red);margin-bottom:8px">Certifications</div>
-      <div class="chips" style="margin-bottom:16px">
-        <div class="chip" style="border-color:rgba(255,68,68,0.3);color:var(--red)">Meta Social Media Marketing</div>
-        <div class="chip" style="border-color:rgba(255,68,68,0.3);color:var(--red)">Canva Design School</div>
-        <div class="chip" style="border-color:rgba(255,68,68,0.3);color:var(--red)">Startup India · Govt of India</div>
-      </div>
-
-      <div style="height:6px"></div>
-      <div class="eyebrow" style="color:var(--red);margin-bottom:10px">Skills</div>
-
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--red)">Campaign Management</div>
-        <div class="chips">
-          <div class="chip">Campaign Planning</div>
-          <div class="chip">Content Calendars</div>
-          <div class="chip">Platform Coordination</div>
-          <div class="chip">Reporting</div>
-          <div class="chip">Go-to-market</div>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--red)">Brand Solutions</div>
-        <div class="chips">
-          <div class="chip">Brand Positioning</div>
-          <div class="chip">Creative Strategy</div>
-          <div class="chip">Pitch Decks</div>
-          <div class="chip">Brand Voice</div>
-          <div class="chip">Content Strategy</div>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--red)">Social Media Strategy</div>
-        <div class="chips">
-          <div class="chip">Instagram</div>
-          <div class="chip">LinkedIn</div>
-          <div class="chip">Reels Planning</div>
-          <div class="chip">Organic Growth</div>
-          <div class="chip">Meta Business Suite</div>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--red)">Influencer Marketing</div>
-        <div class="chips">
-          <div class="chip">Creator Outreach</div>
-          <div class="chip">Brief Development</div>
-          <div class="chip">Brand Fit Evaluation</div>
-          <div class="chip">Campaign Coordination</div>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--red)">Digital Marketing</div>
-        <div class="chips">
-          <div class="chip">Google Ads</div>
-          <div class="chip">Meta Ads Manager</div>
-          <div class="chip">SEO/SEM</div>
-          <div class="chip">GA4</div>
-          <div class="chip">DV360 (learning)</div>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <div class="sg-label" style="color:var(--red)">Tools & Creative</div>
-        <div class="chips">
-          <div class="chip">Canva</div>
-          <div class="chip">Adobe Express</div>
-          <div class="chip">Google Workspace</div>
-          <div class="chip">Excel/Sheets</div>
-          <div class="chip">Copywriting</div>
-        </div>
-      </div>
-
-      <a class="resume-btn" href="https://drive.google.com/file/d/1GnjY0P6DyIdc_02MY-7m8YFgsX4yBjti/view?usp=sharing" target="_blank" style="margin-top:10px;display:inline-flex">↓ DOWNLOAD RESUME PDF</a>
-    </div>
-  </div>
-
-  <!-- CONTACT -->
-  <div class="window t-yellow" id="win-contact">
-    <div class="win-bar">
-      <span class="win-title">CONTACT.EXE</span>
-      <button class="win-x" onclick="closeWindow()">✕</button>
-    </div>
-    <div class="win-body">
-      <div class="eyebrow" style="color:var(--yellow)">Reach Out</div>
-      <div class="big-title" style="color:var(--yellow)">LET'S<br>TALK</div>
-      <div class="body-text">Open for opportunities in campaign management, brand solutions, digital marketing, influencer marketing, and social media. Full-time, graduate trainee, or the right internship.</div>
-
-      <a class="clink" style="border-color:rgba(255,229,0,0.2)" href="mailto:tanushshah1404@gmail.com">
-        <div>
-          <div class="cl-name" style="color:var(--yellow)">EMAIL</div>
-          <div class="cl-sub">tanushshah1404@gmail.com</div>
-        </div>
-        <div class="cl-arr">→</div>
-      </a>
-
-      <a class="clink" style="border-color:rgba(0,245,255,0.2)" href="tel:8652223193">
-        <div>
-          <div class="cl-name" style="color:var(--cyan)">PHONE</div>
-          <div class="cl-sub">+91 86522 23193</div>
-        </div>
-        <div class="cl-arr">→</div>
-      </a>
-
-      <a class="clink" style="border-color:rgba(255,60,172,0.2)" href="https://www.linkedin.com/in/tanush-shah-33b81a196" target="_blank">
-        <div>
-          <div class="cl-name" style="color:var(--pink)">LINKEDIN</div>
-          <div class="cl-sub">linkedin.com/in/tanush-shah-33b81a196</div>
-        </div>
-        <div class="cl-arr">→</div>
-      </a>
-
-      <div class="band" style="background:var(--yellow);margin-top:6px">
-        <div class="bt" style="color:#000">Open for opportunities · Available now</div>
-      </div>
-    </div>
-  </div>
-
+    <div class="lb" id="lb"><button id="lbClose">✕</button><img id="lbImg" alt=""></div>
+    <div class="homebar" id="homebar" title="Home"></div>
+  </div></div>
 </div>
 
 <script>
-  function updateClock() {
-    const n = new Date();
-    document.getElementById('clock').textContent =
-      String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
-  }
-  updateClock();
-  setInterval(updateClock, 1000);
+/* ---------- DATA: edit here ---------- */
+// Bullet's 7 Instagram language pages. Add the language name and handle for each.
+const LANGS = [
+  {name:"Main", short:"B", handle:"bulletmicrodrama", note:"1.3M followers"},
+  {name:"Tamil", handle:"bullet_tamilmicrodrama"},
+  {name:"Telugu", handle:"bullet_telugumicrodrama"},
+  {name:"Kannada", handle:"bullet_kannadamicrodrama"},
+  {name:"Malayalam", short:"ML", handle:"bullet_malayalammicrodrama"},
+  {name:"Bangla", handle:"bullet_banglamicrodrama"},
+  {name:"Marathi", handle:"bullet_marathimicrodrama"},
+  {name:"Trinetra AI", short:"AI", note:"ZEE5's AI video platform"}
+];
 
-  function openWindow(id) {
-    closeWindow(true);
-    const overlay = document.getElementById('overlay');
-    const win = document.getElementById('win-' + id);
-    if (!win) return;
-    overlay.style.display = 'flex';
-    requestAnimationFrame(() => win.classList.add('active'));
-    document.body.style.overflow = 'hidden';
-  }
+const BRANDS = [
+  {n:"Cadbury", logo:"logos/cadbury.png", c:"#7b3fe4", via:"ZEE5 · Bullet", d:"Brand integration delivered on Bullet."},
+  {n:"JK Cement", logo:"logos/jkcement.png", c:"#ffb03a", via:"ZEE5 · Bullet", d:"Brand integration delivered on Bullet."},
+  {n:"Zepto", logo:"logos/zepto.png", c:"#c13584", via:"Optiminastic", d:"Festive campaign for Diwali and Navratri. Humour-led copy, cultural hooks, and OOH and social-first execution ideas.", album:"zepto"},
+  {n:"Glenmark", logo:"logos/glenmark.png", c:"#3ea6ff", via:"Optiminastic", d:"Brand-safe social and event creatives for CPHI Frankfurt and healthcare social.", album:"pharma"},
+  {n:"Cordelia Cruises", logo:"logos/cordelia.png", c:"#1fb6c9", via:"", d:""},
+  {n:"Johnson's Baby", logo:"logos/johnsons.png", bg:"#76493a", c:"#ff8fb1", via:"", d:""},
+  {n:"PUBG India", logo:"logos/bgmi.png", fill:true, c:"#e8a33a", via:"", d:""},
+  {n:"Myntra", logo:"logos/myntra.png", c:"#ff4d6d", via:"", d:""},
+  {n:"The Health Factory", logo:"logos/healthfactory.png", c:"#3ddc84", via:"", d:""}
+];
 
-  function closeWindow(silent) {
-    document.getElementById('overlay').style.display = 'none';
-    document.querySelectorAll('.window').forEach(w => w.classList.remove('active'));
-    document.body.style.overflow = '';
-  }
+// Albums. Drop image files into /img and list them here.
+const ALBUMS = {
+  momtalks:{t:"Mom Talks", sub:"with Parineeti Chopra", imgs:["img/momtalks1.jpg","img/momtalks2.jpg","img/momtalks3.jpg"], event:true},
+  cordelia:{t:"Cordelia Cruise", sub:"Event", imgs:[], event:true},
+  zepto:{t:"Zepto Campaign", sub:"Festive OOH & social", imgs:["img/ooh1.jpeg","img/ooh2.jpeg","img/ooh4.jpeg","img/pharma1.jpeg"], event:true},
+  pharma:{t:"Glenmark", sub:"CPHI Frankfurt & healthcare", imgs:["img/ooh3.jpeg","img/pharma2.jpeg"]},
+  personal:{t:"Personal", sub:"Me", imgs:["img/personal1.jpg","img/personal2.jpg","img/personal3.jpg","img/personal4.jpg"], personal:true},
+  b2b:{t:"B2B Events", sub:"Troy Groups", imgs:["img/b2b1.webp","img/b2b2.jpeg"]}
+};
 
-  function handleOverlayClick(e) {
-    if (e.target === document.getElementById('overlay')) closeWindow();
-  }
+/* ---------- UI ---------- */
+const $ = s=>document.querySelector(s);
+const home = $('#home');
+let stack = [];
 
-  document.querySelectorAll('.window').forEach(w => {
-    w.addEventListener('click', e => e.stopPropagation());
+function open(id){
+  const el = document.getElementById(id); if(!el) return;
+  el.classList.add('open'); stack.push(id); home.classList.add('away');
+}
+function close(){
+  const id = stack.pop(); if(id) document.getElementById(id).classList.remove('open');
+  if(!stack.length) home.classList.remove('away');
+}
+function closeAll(){ while(stack.length) close(); }
+
+document.addEventListener('click', e=>{
+  const o = e.target.closest('[data-open]');
+  if(o){ e.preventDefault(); open(o.dataset.open); return; }
+  if(e.target.closest('[data-close]') || e.target.closest('[data-back]')){ close(); return; }
+  const t = e.target.closest('[data-tab]');
+  if(t){
+    t.parentElement.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b===t); document.getElementById(b.dataset.tab).hidden = b!==t;});
+  }
+});
+$('#homebar').addEventListener('click', closeAll);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ if($('#lb').classList.contains('open')) $('#lb').classList.remove('open'); else close(); }});
+
+// swipe down on bar to close
+document.querySelectorAll('.sheet .bar').forEach(bar=>{
+  let y0=null; bar.addEventListener('touchstart',e=>y0=e.touches[0].clientY,{passive:true});
+  bar.addEventListener('touchend',e=>{ if(y0!==null && e.changedTouches[0].clientY-y0>70) close(); y0=null; });
+});
+
+// clock (Mumbai time)
+function tick(){
+  try{ $('#clock').textContent = new Intl.DateTimeFormat('en-IN',{hour:'numeric',minute:'2-digit',hour12:true,timeZone:'Asia/Kolkata'}).format(new Date()).replace(/\s?(am|pm)/i,''); }catch(e){}
+}
+tick(); setInterval(tick, 20000);
+
+// language stories
+const pg = $('#ig-pages');
+LANGS.filter(l=>l.name!=='Main').forEach(l=>{
+  const url = l.handle ? `https://www.instagram.com/${l.handle}/` : '';
+  const ab = l.short || l.name.slice(0,2).toUpperCase();
+  const r = document.createElement(url?'a':'div'); r.className='acct';
+  if(url){r.href=url;r.target='_blank';r.rel='noopener';}
+  r.innerHTML=`<div class="ring">${l.handle?`<div style="background:#000 url(logos/bullet.jpg) center/cover"></div>`:`<div style="background:#2a2a31">${ab}</div>`}</div><div><h6>${l.handle?'@'+l.handle:l.name}</h6><p>${l.note || 'Bullet · '+l.name}</p></div><span class="chev">${url?'↗':''}</span>`;
+  pg.appendChild(r);
+});
+
+// creators
+const CREATORS = [
+  {n:"Parineeti Chopra", h:"parineetichopra", f:"41.5M", dp:"dp/parineeti.jpg", note:"Mom Talks"},
+  {n:"Trolls Official", h:"trolls_official", f:"11.4M", dp:"dp/trolls.jpg"},
+  {n:"Geni Kamki", h:"luciidforyou", f:"2.7M", dp:"dp/luciid.jpg"},
+  {n:"The Asstag", h:"theasstag", f:"2.2M", dp:"dp/asstag.jpg"},
+  {n:"Naman Arora", h:"namanarorax", f:"546K", dp:"dp/naman.jpg"},
+  {n:"Shakti Singhaniya", h:"fun_tantraa", f:"277K", dp:"dp/funtantraa.jpg"},
+  {n:"Aishwarya Ruparel", h:"ajeeb_ladkii", f:"158K", dp:"dp/ajeeb.jpg"},
+  {n:"Yuvraj Gaurav Saxena", h:"yuuvrajgaurravsaxena", f:"152K", dp:"dp/yuvraj.jpg"}
+];
+const cw = $('#creators');
+CREATORS.forEach(c=>{
+  const a=document.createElement('a'); a.className='acct'; a.href=`https://www.instagram.com/${c.h}/`; a.target='_blank'; a.rel='noopener';
+  a.innerHTML=`<div class="ring"><div style="background:#000 url(${c.dp}) center/cover"></div></div><div style="min-width:0"><h6>${c.n}</h6><p>@${c.h} · <b style="color:var(--ink)">${c.f}</b> followers${c.note?' · '+c.note:''}</p></div><span class="chev">↗</span>`;
+  cw.appendChild(a);
+});
+
+// brand logos (add logo:"logos/name.png" to a brand to show its logo)
+const lw = $('#logos');
+BRANDS.forEach(b=>{
+  const f = document.createElement('div'); f.className='logo'; f.dataset.name=b.n.toLowerCase();
+  f.innerHTML = `<div class="t${b.fill?' fill':''}" style="${b.bg?'background:'+b.bg:''}">${b.logo?`<img src="${b.logo}" alt="${b.n}">`:`<b>${b.n}</b>`}</div><p>${b.n}</p><small>${b.via||'&nbsp;'}</small>`;
+  f.onclick = ()=>{
+    $('#brandTitle').textContent = b.n;
+    let h = (b.logo?`<div class="logo" style="width:120px;margin:0 auto 16px;cursor:default"><div class="t${b.fill?' fill':''}" style="${b.bg?'background:'+b.bg:''}"><img src="${b.logo}" alt="${b.n}"></div></div>`:'') + `<div class="card"><span class="k">${b.via||'Brand work'}</span><h5>${b.n}</h5>${b.d?`<p>${b.d}</p>`:''}</div>`;
+    if(b.album && ALBUMS[b.album].imgs.length){
+      h += `<h4>Work</h4><div class="pgrid">${ALBUMS[b.album].imgs.map(s=>`<img src="${s}" alt="${b.n} work" loading="lazy">`).join('')}</div>`;
+    }
+    $('#brandBody').innerHTML = h; open('brand');
+  };
+  lw.appendChild(f);
+});
+$('#brandSearch').addEventListener('input', e=>{
+  const q=e.target.value.toLowerCase().trim();
+  lw.querySelectorAll('.logo').forEach(f=>f.classList.toggle('hide', !!q && !f.dataset.name.includes(q)));
+});
+
+// albums
+function renderAlbums(){
+  const ev=$('#eventAlbums'), wk=$('#workAlbums');
+  Object.entries(ALBUMS).filter(([k,a])=>a.imgs.length).forEach(([k,a])=>{
+    const d=document.createElement('div'); d.className='album';
+    d.innerHTML=`<div class="cv">${a.imgs[0]?`<img src="${a.imgs[0]}" alt="" loading="lazy">`:`<div class="ph">${a.t}</div>`}</div><p>${a.t}</p><small>${a.imgs.length} photo${a.imgs.length===1?'':'s'} · ${a.sub}</small>`;
+    d.onclick=()=>{
+      $('#albumTitle').textContent=a.t;
+      $('#albumBody').innerHTML = a.imgs.length ? `<div class="pgrid">${a.imgs.map(s=>`<img src="${s}" alt="${a.t}" loading="lazy">`).join('')}</div>` : `<div class="empty">${a.t}</div>`;
+      open('album');
+    };
+    (a.personal?$('#personalAlbums'):a.event?ev:wk).appendChild(d);
   });
+}
+renderAlbums();
+
+// lightbox
+document.addEventListener('click', e=>{
+  const img = e.target.closest('.pgrid img, .strip img');
+  if(img){ $('#lbImg').src=img.src; $('#lb').classList.add('open'); }
+});
+$('#lbClose').onclick=()=>$('#lb').classList.remove('open');
+$('#lb').onclick=e=>{ if(e.target.id==='lb') $('#lb').classList.remove('open'); };
 </script>
 </body>
 </html>
